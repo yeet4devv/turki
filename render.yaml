@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: turki-api
+    runtime: python
+    plan: free
+    region: frankfurt  # or oregon, singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --workers 2
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: turki
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_URL
+        value: https://turki.vercel.app
+      - key: TELEGRAM_LINK
+        value: https://t.me/turki_group
+      - key: ADMIN_EMAIL
+        value: admin@yourdomain.com
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        value: onay@yourdomain.com
+      - key: EMAIL_FROM_NAME
+        value: TURKİ
+      - key: EMAIL_REPLY_TO
+        value: support@yourdomain.com
+      - key: USE_MONGO_MOCK
+        value: "false"
+    healthCheckPath: /docs
+    autoDeploy: true
+    # Optional: Pre-deploy command to run migrations
+    # preDeployCommand: python -c "from server import startup; import asyncio; asyncio.run(startup())"

@@ -1,0 +1,163 @@
+{
+  "project_name": "TURKİ - VIP Telegram Topluluğu Üyelik & Onay Portalı",
+  "archetype": "ARCHETYPE 5: LUXURY & COMMAND CENTER (Dark, Premium Modern, Velvet Obsidian & Champagne Gold)",
+  "theme": "dark",
+  "locale": "tr-TR",
+  "instructions_to_main_agent": [
+    "Tüm arayüz metinleri istisnasız saf, akıcı ve yüksek prestijli Türkçe olacaktır.",
+    "Tasarım dili 'Koyu, premium/modern' olup Awwwards seviyesinde tipografik mikro-animasyonlar, maskeli satır satır açılış (masked text reveal) ve ultra rafine koyu cam/obsidyen kartlar içerecektir.",
+    "Grup Adı: 'TURKİ'. Planlar: Aylık 600 TL, Yıllık 2500 TL, Sınırsız (Lifetime) 3500 TL.",
+    "Ödeme Alıcısı: Yiğit Kurtay | IBAN: TR56 0006 2000 0370 0006 6195 84. Tek tıkla kopyalama (copy to clipboard) ve toast feedback olmalıdır.",
+    "E-posta doğrulama akışı: E-posta ile kayıt olunduğunda 6 haneli doğrulama kodu (OTP) oluşturulur (geliştirme modunda arayüzde 'Test Kodu: 123456' veya backend console/toast bildirimiyle kolay erişilebilir tutulmalıdır). Kod onaylanmadan üye paneline geçilemez.",
+    "Üye Paneli: Plan seçimi, resmi IBAN ve alıcı adı kutusu, gönderici ad-soyad girişi, dekont referans no / açıklama notu opsiyonu, 'Ödemeyi Yaptım' butonu.",
+    "Durum Takibi: 'Beklemede (İnceleniyor)', 'Onaylandı (Grup Linki Açıldı)', 'Reddedildi (Açıklama ile tekrar bildirim)'. Onaylandığında Telegram grup katılım butonu ve kopyalanabilir link gösterilir.",
+    "Yönetici (Admin) Paneli: /admin rotasında veya üst menüden gizli/admin geçişiyle tüm talepleri listeleyen, gönderici isim ve e-posta eşleşmesini doğrulayıp tek tıkla 'Onayla' veya 'Reddet' yapan yetkili konsolu.",
+    "Hero alanında Awwwards tarzı kinetik maskeli satır açılışı, 3D parıltılı parçacık/kart derinliği, yavaş kayan editoryal marquee bandı (TURKİ VIP • GİZLİ ANALİZLER • BİREBİR AĞ • GÜNLÜK BÜLTEN) bulunmalıdır.",
+    "Tüm etkileşimli elementlere data-testid eklenmelidir."
+  ],
+  "typography": {
+    "font_family_heading": "'Cabinet Grotesk', 'Outfit', -apple-system, sans-serif",
+    "font_family_body": "'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif",
+    "font_family_mono": "'JetBrains Mono', 'Fira Code', monospace",
+    "hierarchy": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "subsection_h3": "text-xl sm:text-2xl font-semibold tracking-normal",
+      "card_title_h4": "text-lg sm:text-xl font-semibold",
+      "eyebrow_badge": "text-xs font-mono uppercase tracking-[0.22em] text-[#D4AF37]",
+      "body_lead": "text-base sm:text-lg text-slate-300 font-normal leading-relaxed",
+      "body_regular": "text-sm sm:text-base text-slate-400 leading-normal",
+      "price_display": "font-mono font-bold tracking-tight text-white"
+    }
+  },
+  "colors": {
+    "background_deep": "#08090C",
+    "background_card": "#0F1117",
+    "background_card_elevated": "#151821",
+    "border_subtle": "rgba(255, 255, 255, 0.08)",
+    "border_gold_glow": "rgba(212, 175, 55, 0.25)",
+    "accent_gold": "#D4AF37",
+    "accent_gold_hover": "#E5C158",
+    "accent_gold_soft": "rgba(212, 175, 55, 0.12)",
+    "accent_emerald": "#10B981",
+    "accent_telegram": "#229ED9",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B"
+  },
+  "visual_enhancers": {
+    "tracing_beam": "1px gradient border with subtle gold light sheen across card edges",
+    "crystal_glass": "backdrop-blur-2xl bg-[#08090C]/80 border-b border-white/10",
+    "editorial_ribbon_marquee": "Yavaş, hipnotik hızda akan lüks editoryal şerit (font-mono, tracking-[0.25em], altın yıldız ayraçları)",
+    "mesh_gradient_background": "radial-gradient at top: rgba(212,175,55,0.07), transparent 60% with deep charcoal vignettes",
+    "svg_logo": "Custom geometrik 'T' ve hilal-yıldız fütüristik amblemi, altın rengi doğrusal degrade dolgulu SVG logo"
+  },
+  "payment_and_group_data": {
+    "group_name": "TURKİ",
+    "official_telegram_link": "https://t.me/+TURKI_VIP_EXCLUSIVE_ACCESS",
+    "recipient_name": "Yiğit Kurtay",
+    "iban": "TR56 0006 2000 0370 0006 6195 84",
+    "bank_name": "Türkiye Garanti Bankası A.Ş.",
+    "plans": [
+      {
+        "id": "monthly",
+        "title": "Aylık Erişim",
+        "price": 600,
+        "period": "30 Günlük",
+        "badge": "Başlangıç",
+        "features": [
+          "Tüm VIP analiz kanallarına anlık erişim",
+          "Haftalık strateji sesli oturumları",
+          "Yatırım & ağ paylaşım sohbet odası",
+          "7/24 moderatör desteği"
+        ]
+      },
+      {
+        "id": "yearly",
+        "title": "Yıllık Prestij",
+        "price": 2500,
+        "period": "365 Günlük",
+        "badge": "En Çok Tercih Edilen",
+        "highlighted": true,
+        "savings": "%65 Tasarruf",
+        "features": [
+          "Aylık plandaki tüm ayrıcalıklar",
+          "Özel VIP alpha ve erken sinyaller",
+          "Yatırımcı ağı ile kapalı kapılar arkası sohbetler",
+          "Öncelikli manuel admin onayı",
+          "Özel üye arşivi ve e-kitaplar"
+        ]
+      },
+      {
+        "id": "lifetime",
+        "title": "Sınırsız (Lifetime)",
+        "price": 3500,
+        "period": "Ömür Boyu Tek Ödeme",
+        "badge": "Sınırlı Kontenjan",
+        "features": [
+          "Ömür boyu kesintisiz TURKİ VIP erişimi",
+          "Gelecekte açılacak tüm alt gruplara ücretsiz dahil olma",
+          "Yiğit Kurtay & Kurucu ekiple direkt iletişim kanalı",
+          "Özel kurucu üye rozeti ve etkinlik davetleri"
+        ]
+      }
+    ]
+  },
+  "image_urls": {
+    "hero_abstract_kintsugi": {
+      "url": "https://images.unsplash.com/photo-1779878603885-f211807da45e?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Koyu altın kintsugi soyut lüks doku, hero arka planı ve derinlik için"
+    },
+    "hero_geometric_gold": {
+      "url": "https://images.unsplash.com/photo-1760902419069-466f6f82c8b2?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Obsidyen ve altın prizmatik geometrik arka plan dokusu"
+    },
+    "community_trading_preview": {
+      "url": "https://images.unsplash.com/photo-1629339942248-45d4b10c8c2f?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Analiz ekranı ve profesyonel çalışma alanı görseli, topluluk güven bölümü"
+    }
+  },
+  "layout_and_sections": [
+    "Navbar: 'TURKİ' özel SVG logosu, 'Neden TURKİ?', 'Ayrıcalıklar', 'Fiyatlandırma', 'Sıkça Sorulanlar' linkleri ve 'Giriş Yap / Kaydol' CTA butonu",
+    "Hero: Awwwards kinetik tipografi, maskeli açılış 'SIRADAN OLMAYANLARIN KAPALI DEVRE AĞI', canlı üye sayacı rozeti, altın yansımalı CTA",
+    "Editorial Marquee: 'TURKİ VIP • BİLGİ GÜÇTÜR • SADECE DAVETİYE VE ONAYLA • ANLIK ALPHA • ŞEFFAF İBAN DOĞRULAMA'",
+    "Features Bento: 4 parçalı asimetrik kart seti (1) Gizli Analizler, (2) Elit Ağ, (3) 15 Dk Hızlı Manuel Onay, (4) Telegram Bot Güvenliği",
+    "Pricing Section: 3 Plan kartı (Aylık 600 TL, Yıllık 2500 TL [vurgulu], Sınırsız 3500 TL) tek tıkla kayıt/satın alma yönlendirmeli",
+    "Auth Modal/Drawer: E-posta ile kayıt, 6 haneli OTP doğrulama ekranı, Giriş yapma ekranı",
+    "Member Payment Portal: Plan özeti, Kopyalanabilir IBAN & Alıcı Adı kartı, 'Gönderici Ad Soyad' ve 'Açıklama' formu, 'Ödemeyi Bildir' aksiyonu",
+    "Status Tracking Area: Onay bekleyenler için animasyonlu amber radar ikonu; onaylandığında konfeti & Telegram kanalına doğrudan davet butonu",
+    "Admin Verification Dashboard: Gelen ödeme bildirimlerini eşleştiren, 'Onayla' veya 'Reddet' aksiyonlu, filtreli temiz yönetici konsolu"
+  ],
+  "accessibility_and_testing": {
+    "data_testids": [
+      "navbar-logo",
+      "nav-login-btn",
+      "nav-register-btn",
+      "hero-join-cta",
+      "plan-card-monthly",
+      "plan-card-yearly",
+      "plan-card-lifetime",
+      "plan-select-monthly-btn",
+      "plan-select-yearly-btn",
+      "plan-select-lifetime-btn",
+      "register-email-input",
+      "register-submit-btn",
+      "otp-verify-input",
+      "otp-verify-submit-btn",
+      "login-email-input",
+      "login-submit-btn",
+      "iban-copy-btn",
+      "recipient-copy-btn",
+      "payment-sender-name-input",
+      "payment-notes-input",
+      "payment-submit-btn",
+      "payment-status-badge",
+      "telegram-join-group-btn",
+      "admin-nav-link",
+      "admin-payment-row",
+      "admin-approve-btn",
+      "admin-reject-btn"
+    ],
+    "contrast_requirement": "Tüm butonlarda ve koyu arka plan üstündeki metinlerde APCA / WCAG AA standardı sağlanacak, metinler net altın (#D4AF37) veya saf beyaz (#F8FAFC) olacaktır."
+  }
+}

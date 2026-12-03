@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # MongoDB for local testing (use Atlas in production)
+  mongodb:
+    image: mongo:7
+    container_name: turki-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: turki
+    volumes:
+      - mongodb_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - turki-network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: turki-backend
+    restart: unless-stopped
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+      - DB_NAME=turki
+      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
+      - APP_URL=${APP_URL:-http://localhost:3000}
+      - TELEGRAM_LINK=${TELEGRAM_LINK:-https://t.me/turki_group}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@turki.local}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123456}
+      - EMERGENT_EMAIL_KEY=${EMERGENT_EMAIL_KEY:-}
+      - EMAIL_FROM_NAME=${EMAIL_FROM_NAME:-TURKİ}
+      - EMAIL_REPLY_TO=${EMAIL_REPLY_TO:-}
+      - USE_MONGO_MOCK=false
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    networks:
+      - turki-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_BACKEND_URL: ${REACT_APP_BACKEND_URL:-http://localhost:8000}
+    container_name: turki-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - turki-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  turki-network:
+    driver: bridge
